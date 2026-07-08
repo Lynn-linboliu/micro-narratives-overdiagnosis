@@ -37,7 +37,7 @@ def display_identity_page(text, editable, previous_required, table):
             st.write(text)
 
         participant_id = st.text_input(
-            "Enter your your group name:",
+            "Enter your group name:",
             value=default_id,
             key="participant_id_input",
             disabled=not editable,

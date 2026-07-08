@@ -58,7 +58,7 @@ To continue, please confirm that you have read and understood this information.
 # Whether to require and collect participant IDs
 require_participant_id = true
 editable_participant_id = true
-text = "If the pre-filled participant ID is incorrect, please contact the development team."
+text = "Please enter your group name below."
 
 ###  This section sets up the data collection bot. ###
 # You can put in as many questions as you like
