@@ -51,8 +51,19 @@ After answering the questions, the chatbot will generate three short stories (mi
 To continue, please confirm that you have read and understood this information.
 """
 
+### Participant settings
+[participant]
 
-pipenv run streamlit run app.pyple's views about the perceived over-diagnosis of mental health and neurodevelopmental conditions, particularly ADHD and autism."
+require_participant_id = true
+editable_participant_id = true
+text = "Please enter your group name below."
+
+###  This section sets up the data collection bot. ###
+# You can put in as many questions as you like
+# If you include "{previous_scenario}" in the intro text below, the app will try to fetch
+# the participant's latest previous final scenario from the configured read database.
+[collection]
+persona = "You're a researcher collecting people's views about the perceived over-diagnosis of mental health and neurodevelopmental conditions, particularly ADHD and autism."
 
 language_type = "Use a friendly, neutral and conversational tone. Avoid leading participants towards any particular opinion."
 
