@@ -187,7 +187,7 @@ class LLMConfig:
 
         question_list = ""
         for count, question in enumerate(questions):
-            question_list += f"{count + 1}. {question}\n"
+            question_list += f"{question}\n"
 
         return question_list
 
