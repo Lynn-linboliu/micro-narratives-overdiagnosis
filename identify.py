@@ -25,7 +25,7 @@ def display_identity_page(text, editable, previous_required, table):
         str | None: The participant ID entered by the user
         str | None: The participant's previous scenario
     """
-    st.markdown("#### Participant Identification")
+    st.markdown("#### Group Information")
 
     # Get ID from URL parameter if available
     query_params = st.query_params
@@ -37,13 +37,13 @@ def display_identity_page(text, editable, previous_required, table):
             st.write(text)
 
         participant_id = st.text_input(
-            "Enter your participant ID:",
+            "Enter your your group name:",
             value=default_id,
             key="participant_id_input",
             disabled=not editable,
         ).strip()
 
-        submit_button = st.form_submit_button("Confirm ID")
+        submit_button = st.form_submit_button("Confirm Group Name")
 
     if submit_button and participant_id:
         previous_scenario = None

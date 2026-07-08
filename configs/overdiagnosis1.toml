@@ -79,15 +79,14 @@ I'll begin with a general question and then ask about any experiences or example
 """
 
 questions = [
-    "What is the name of your group?",
-    "Some people think mental health and neurodevelopmental conditions (such as ADHD and autism) are diagnosed too often, while others think more people are finally getting the help they need. What do you think?",
-    "What has made you think this? Have you had any specific experiences? For example, have you seen something on social media or has someone said something to you?",
-    "Can you tell me a little more about that experience? Which condition or label was mainly being discussed?",
-    "What was being said or written about the condition?",
-    "How did it make you feel?",
-    "Do you think people usually speak about diagnosis in this way?",
+    "Some people think mental health and neurodevelopmental conditions (e.g., ADHD) are diagnosed too often, while others think more people are getting the help they need. What does your group think?",
+    "What has made your group think this? Have you had any specific experiences? For example, have you seen something on social media or has someone said something to you?",
+    "Can you share a little more about your experiences? Which condition or label was mainly being discussed?",
+    "What was being said or written about neurodevelopmental conditions in this instance?",
+    "How did it make the group feel?",
+    "Does the group think people usually speak about diagnosis in this way?",
     "What are the problems with speaking about over-diagnosis in this way?",
-    "How do you think it makes people with mental health and/or neurodevelopmental conditions feel?"
+    "How does the group think it makes people with mental health and/or neurodevelopmental conditions feel?"
 ]
 
 topic_restriction = """
