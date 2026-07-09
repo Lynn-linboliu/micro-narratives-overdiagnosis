@@ -13,7 +13,7 @@ def median_instant_typing_speed(trace):
     if len(trace) == 1:
         only_len = trace[0].get("len") if isinstance(trace[0], dict) else None
         if isinstance(only_len, (int, float)) and only_len > 1:
-            return float("inf")
+            return 999999.0
         return 0.0
 
     speeds = []
