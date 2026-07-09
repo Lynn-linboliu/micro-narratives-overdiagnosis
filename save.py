@@ -5,6 +5,8 @@ import streamlit as st
 
 from utils import score_mappings
 
+from decimal import Decimal
+
 logger = st.logger.get_logger("micronarratives")
 
 
@@ -92,16 +94,20 @@ def summarise_session_data(message_history, completion_status="completed"):
 
     return scenario_package
 
+def convert_floats_to_decimal(obj):
+    if isinstance(obj, float):
+        return Decimal(str(obj))
+    elif isinstance(obj, dict):
+        return {k: convert_floats_to_decimal(v) for k, v in obj.items()}
+    elif isinstance(obj, list):
+        return [convert_floats_to_decimal(v) for v in obj]
+    elif isinstance(obj, tuple):
+        return tuple(convert_floats_to_decimal(v) for v in obj)
+    return obj
 
 def save_session_data(package, table):
-    """
-    Saves the session data to a connected database.
-    Args:
-        package (dict): a dict of data to be stored in the database
-        table (DynamoDB.Table): a DynamoDB table where the data should be stored
-    """
-
     try:
+        package = convert_floats_to_decimal(package)
         table.put_item(Item=package)
         logger.info(
             f"User {st.session_state['participant_id']}: Data saved to database"
