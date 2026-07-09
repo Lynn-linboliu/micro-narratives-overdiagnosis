@@ -328,20 +328,12 @@ def createDatabaseLink(table_name, required=False):
     """
 
     table = None
-
+    
     if table_name:
         session = boto3.Session()
         dynamodb_resource = session.resource("dynamodb")
-        existing_tables = [t.name for t in dynamodb_resource.tables.all()]
-
-        if table_name in existing_tables:
-            table = dynamodb_resource.Table(table_name)
-            logger.info(f"Found database table {table_name}")
-        else:
-            logger.warning(
-                f"Unable to find database table {table_name}; "
-                "connection will not be attempted"
-            )
+        table = dynamodb_resource.Table(table_name)
+        logger.info(f"Using database table {table_name}")
 
     if required and not table:
         if table_name is None:
@@ -422,7 +414,12 @@ if __name__ == "__main__":
             st.session_state["config_toml"] = upload_config()
         llm_prompts = createLLMPromptsFromUserInput(st.session_state["config_toml"])
 
-    table_write = createDatabaseLink(st.secrets.get("DYNAMODB_TABLE_NAME_WRITE"))
+
+    
+    table_write = createDatabaseLink(
+    st.secrets.get("DYNAMODB_TABLE_NAME_WRITE"),
+    required=True,
+    )
     table_read = createDatabaseLink(
         st.secrets.get("DYNAMODB_TABLE_NAME_READ"),
         llm_prompts.require_previous_final_scenario,
