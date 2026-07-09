@@ -17,11 +17,16 @@ def confirm_final_scenario(message_history, table):
     package = save.summarise_session_data(message_history)
 
     if table:
-        save.save_session_data(package, table)
+        try:
+            save.save_session_data(package, table)
+            st.success("Data saved to database.")
+        except Exception as e:
+            st.error(f"Data was not saved: {e}")
+    else:
+        st.error("Data was not saved: no database table is connected.")
 
     st.session_state["final_scenario_editor"] = st.session_state["final_scenario"]
     display_completion_page()
-
 
 def display_completion_page():
     """
