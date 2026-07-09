@@ -111,3 +111,4 @@ def save_session_data(package, table):
             f"User {st.session_state['participant_id']}: "
             f"Unable to write to {table.table_name}:\n\t{e}"
         )
+        raise
